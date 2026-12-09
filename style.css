@@ -671,3 +671,62 @@ LAYOUT RESPONSIVE - DASHBOARD
         width: 100%;
     }
 }
+
+
+
+/* TABLA DE RESCATES */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.rescue-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.rescue-table caption {
+    padding: 18px;
+    font-weight: 700;
+    color: #163B67;
+    text-align: left;
+}
+
+.rescue-table th,
+.rescue-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #DCE8F5;
+}
+
+.rescue-table th {
+    background-color: #163B67;
+    color: #FFFFFF;
+}
+
+.rescue-table tbody tr:nth-child(even) {
+    background-color: #F4F7FB;
+}
+
+.rescue-table tbody tr:hover {
+    background-color: #DCE8F5;
+}
+
+.rescue-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+
+@media (max-width: 767px) {
+    .rescue-table th,
+    .rescue-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+}

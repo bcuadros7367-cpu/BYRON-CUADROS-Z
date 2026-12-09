@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Listado demostrativo de casos de rescate animal registrados.">
+    <title>Huellas de Esperanza | Casos registrados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <p class="brand-name"><strong>HUELLAS DE ESPERANZA</strong></p>
+        <p class="brand-description">Sistema comunitario de control de rescate y adopción</p>
+    </header>
+
+    <nav class="navbar" aria-label="Navegación principal">
+        <ul class="nav-list">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="reportar.html">Reportar un rescate</a></li>
+            <li><a href="rescates.html" aria-current="page">Casos registrados</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <section class="intro" aria-labelledby="titulo-listado">
+            <h1 id="titulo-listado">Casos de rescate registrados</h1>
+            <p>Listado de los animales rescatados</p>
+        </section>
+
+        <section class="component-section" aria-label="Listado de casos">
+
+            <div class="table-container">
+                <table class="rescue-table">
+                    <caption>Registro de rescates</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Especie</th>
+                            <th scope="col">Urgencia</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>HE-001</td>
+                            <td>Rufo</td>
+                            <td>Perros</td>
+                            <td><span class="badge badge-high">Alta</span></td>
+                            <td>En atención</td>
+                        </tr>
+
+                        <tr>
+                            <td>HE-002</td>
+                            <td>Nala</td>
+                            <td>Gatos</td>
+                            <td><span class="badge badge-medium">Media</span></td>
+                            <td>En observación</td>
+                        </tr>
+
+                        <tr>
+                            <td>HE-003</td>
+                            <td>Tucan</td>
+                            <td>Fauna silvestre</td>
+                            <td><span class="badge badge-low">Baja</span></td>
+                            <td>Derivación a autoridad competente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="component-section" aria-labelledby="criterios">
+            <h2 id="criterios">Criterios de lectura</h2>
+
+            <div class="alert alert-info">
+                <ul>
+                    <li><strong>Alta:</strong> requiere atención prioritaria y valoración profesional.</li>
+                    <li><strong>Media:</strong> necesita seguimiento oportuno según evaluación.</li>
+                    <li><strong>Baja:</strong> no se identifican signos inmediatos de emergencia en el reporte inicial.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="component-section" aria-labelledby="navegar">
+            <h2 id="navegar">Continuar con el proceso</h2>
+            <a href="reportar.html" class="btn btn-primary">Registrar otro caso</a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Huellas de Esperanza | Prototipo académico de HTML5</p>
+        <p>© 2026. Proyecto demostrativo sin almacenamiento de datos.</p>
+    </footer>
+
+</body>
+</html>
