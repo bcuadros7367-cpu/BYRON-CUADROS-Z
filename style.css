@@ -484,3 +484,81 @@ DISEÑO RESPONSIVE
         grid-template-columns: 1fr;
     }
 }
+
+
+
+/* 
+LAYOUT RESPONSIVE - DASHBOARD
+ */
+
+/* Barra de navegación */
+.navbar {
+    background-color: #163B67;
+}
+
+.nav-list a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    color: #E7A23B;
+}
+
+.nav-list a[aria-current="page"] {
+    color: #E7A23B;
+}
+
+
+/* Tarjetas del resumen */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.dashboard-grid .animal-card {
+    height: 100%;
+}
+
+/* Accesos rápidos */
+.quick-access {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Adaptación para móviles y tablets */
+@media (max-width: 767px) {
+    .nav-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-list li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-list a {
+        display: block;
+        width: 100%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-access {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .quick-access .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
