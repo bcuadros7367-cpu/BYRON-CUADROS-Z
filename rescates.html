@@ -4,100 +4,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Listado demostrativo de casos de rescate animal registrados.">
-    <title>Huellas de Esperanza | Casos registrados</title>
+    <meta name="description" content="Consulta de registros y seguimiento de animales reportados.">
+    <title>Gestión de Atención Animal | Registros</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
-        <p class="brand-name"><strong>HUELLAS DE ESPERANZA</strong></p>
-        <p class="brand-description">Sistema comunitario de control de rescate y adopción</p>
+        <p class="brand-name"><strong>GESTIÓN DE ATENCIÓN ANIMAL</strong></p>
+        <p class="brand-description">Registro, coordinación y seguimiento de casos</p>
     </header>
 
     <nav class="navbar" aria-label="Navegación principal">
         <ul class="nav-list">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar un rescate</a></li>
-            <li><a href="rescates.html" aria-current="page">Casos registrados</a></li>
+            <li><a href="index.html">Panel principal</a></li>
+            <li><a href="reportar.html">Nuevo reporte</a></li>
+            <li><a href="rescates.html" aria-current="page">Consultar registros</a></li>
         </ul>
     </nav>
 
     <main class="container">
 
-        <section class="intro" aria-labelledby="titulo-listado">
-            <h1 id="titulo-listado">Casos de rescate registrados</h1>
-            <p>Listado de los animales rescatados</p>
+        <section class="intro" aria-labelledby="titulo-registros">
+            <h1 id="titulo-registros">Registro y seguimiento de casos</h1>
+            <p>Consulta la información general de los animales reportados y revisa la situación asignada a cada registro.</p>
         </section>
 
-        <section class="component-section" aria-label="Listado de casos">
+        <section class="component-section" aria-labelledby="titulo-listado">
+            <h2 id="titulo-listado">Listado de reportes</h2>
 
             <div class="table-container">
                 <table class="rescue-table">
-                    <caption>Registro de rescates</caption>
+                    <caption>Registros demostrativos de atención animal</caption>
 
                     <thead>
                         <tr>
                             <th scope="col">Código</th>
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Especie</th>
-                            <th scope="col">Urgencia</th>
-                            <th scope="col">Estado</th>
+                            <th scope="col">Animal</th>
+                            <th scope="col">Ubicación</th>
+                            <th scope="col">Prioridad</th>
+                            <th scope="col">Situación actual</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <tr>
-                            <td>HE-001</td>
-                            <td>Rufo</td>
-                            <td>Perros</td>
+                            <td>RA-101</td>
+                            <td>Perro adulto</td>
+                            <td>Sector Central</td>
                             <td><span class="badge badge-high">Alta</span></td>
-                            <td>En atención</td>
+                            <td><span class="badge badge-pending">Pendiente</span></td>
                         </tr>
 
                         <tr>
-                            <td>HE-002</td>
-                            <td>Nala</td>
-                            <td>Gatos</td>
+                            <td>RA-102</td>
+                            <td>Gato joven</td>
+                            <td>Barrio Norte</td>
                             <td><span class="badge badge-medium">Media</span></td>
-                            <td>En observación</td>
+                            <td><span class="badge badge-observation">En seguimiento</span></td>
                         </tr>
 
                         <tr>
-                            <td>HE-003</td>
-                            <td>Tucan</td>
-                            <td>Fauna silvestre</td>
+                            <td>RA-103</td>
+                            <td>Perro pequeño</td>
+                            <td>Sector Comercial</td>
                             <td><span class="badge badge-low">Baja</span></td>
-                            <td>Derivación a autoridad competente</td>
+                            <td><span class="badge badge-success">Atendido</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>RA-104</td>
+                            <td>Ave doméstica</td>
+                            <td>Sector Sur</td>
+                            <td><span class="badge badge-medium">Media</span></td>
+                            <td><span class="badge badge-info">Derivado</span></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
+            
         </section>
 
-        <section class="component-section" aria-labelledby="criterios">
-            <h2 id="criterios">Criterios de lectura</h2>
+        <section class="component-section" aria-labelledby="titulo-estados">
+            <h2 id="titulo-estados">Descripción de las situaciones</h2>
 
-            <div class="alert alert-info">
-                <ul>
-                    <li><strong>Alta:</strong> requiere atención prioritaria y valoración profesional.</li>
-                    <li><strong>Media:</strong> necesita seguimiento oportuno según evaluación.</li>
-                    <li><strong>Baja:</strong> no se identifican signos inmediatos de emergencia en el reporte inicial.</li>
-                </ul>
+            <div class="dashboard-grid">
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>Pendiente</h3>
+                        <p>El reporte ha sido registrado y todavía no cuenta con una atención asignada.</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>En seguimiento</h3>
+                        <p>El caso requiere observación o coordinación de actividades adicionales.</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>Atendido</h3>
+                        <p>Las actividades previstas para el caso han sido completadas.</p>
+                    </div>
+                </article>
+
             </div>
         </section>
 
-        <section class="component-section" aria-labelledby="navegar">
-            <h2 id="navegar">Continuar con el proceso</h2>
-            <a href="reportar.html" class="btn btn-primary">Registrar otro caso</a>
+        <section class="component-section" aria-labelledby="titulo-accion">
+            <h2 id="titulo-accion">¿Necesitas registrar otro caso?</h2>
+            <p>Utiliza el formulario para incorporar un nuevo animal encontrado al listado demostrativo.</p>
+            <a href="reportar.html" class="btn btn-primary">Crear un reporte</a>
         </section>
 
     </main>
 
     <footer class="footer">
-        <p>Huellas de Esperanza | Prototipo académico de HTML5</p>
-        <p>© 2026. Proyecto demostrativo sin almacenamiento de datos.</p>
+        <p>Gestión de Atención Animal | Prototipo académico</p>
+        <p>© 2026. BACZ.</p>
     </footer>
 
 </body>
