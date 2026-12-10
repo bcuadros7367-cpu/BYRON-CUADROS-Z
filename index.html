@@ -3,113 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Panel informativo del sistema comunitario de rescate y adopción animal Huellas de Esperanza.">
-    <title>Huellas de Esperanza | Inicio</title>
+    <meta name="description" content="Panel de gestión para el registro y seguimiento de casos de atención animal.">
+    <title>Gestión de Atención Animal | Panel principal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Encabezado principal -->
     <header class="header">
-        <p class="brand-name"><strong>HUELLAS DE ESPERANZA</strong></p>
-        <p class="brand-description">Sistema comunitario de control de rescate y adopción</p>
+        <p class="brand-name"><strong>GESTIÓN DE ATENCIÓN ANIMAL</strong></p>
+        <p class="brand-description">Registro, coordinación y seguimiento de casos</p>
     </header>
 
-    <!-- Navegación principal -->
     <nav class="navbar" aria-label="Navegación principal">
         <ul class="nav-list">
-            <li><a href="index.html" aria-current="page">Inicio</a></li>
-            <li><a href="reportar.html">Reportar un rescate</a></li>
-            <li><a href="rescates.html">Casos registrados</a></li>
+            <li><a href="index.html" aria-current="page">Panel principal</a></li>
+            <li><a href="reportar.html">Nuevo reporte</a></li>
+            <li><a href="rescates.html">Consultar registros</a></li>
         </ul>
     </nav>
 
     <main class="container">
 
-        <!-- Presentación del sistema -->
-        <section class="intro" aria-labelledby="bienvenida">
-            <h1 id="bienvenida">Bienvenido a Huellas de Esperanza</h1>
-            <p>
-                Una herramienta de apoyo para organizar la recepción de reportes,
-                identificar necesidades urgentes y facilitar el seguimiento
-                comunitario de animales rescatados.
-            </p>
+        <section class="intro" aria-labelledby="titulo-principal">
+            <h1 id="titulo-principal">Panel de control</h1>
+            <p>Administra los reportes de animales encontrados, consulta su situación y organiza las actividades de atención.</p>
         </section>
 
-        <!-- Resumen del refugio -->
-        <section class="component-section" aria-labelledby="resumen">
-            <h2 id="resumen">Resumen del refugio</h2>
+        <section class="component-section" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen de actividad</h2>
 
             <div class="dashboard-grid">
 
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <h3>Propósito</h3>
-                        <p>
-                            Centralizar la información básica de cada caso para
-                            mejorar la coordinación entre personas rescatistas,
-                            voluntariado y responsables del refugio.
-                        </p>
+                        <h3>Reportes recibidos</h3>
+                        <p class="dashboard-number">24</p>
+                        <p>Registros ingresados en el sistema.</p>
                     </div>
                 </article>
 
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <h3>Áreas de atención</h3>
-                        <ul>
-                            <li>Perros en situación de abandono o riesgo.</li>
-                            <li>Gatos que requieren valoración y protección.</li>
-                            <li>Fauna silvestre que debe derivarse a personal autorizado.</li>
-                        </ul>
+                        <h3>Casos en atención</h3>
+                        <p class="dashboard-number">08</p>
+                        <p>Situaciones que requieren seguimiento.</p>
                     </div>
                 </article>
 
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <h3>Flujo de trabajo</h3>
-                        <ol>
-                            <li>Registrar la información inicial del animal.</li>
-                            <li>Identificar la categoría y el nivel de urgencia.</li>
-                            <li>Consultar el listado para organizar la atención.</li>
-                        </ol>
+                        <h3>Casos finalizados</h3>
+                        <p class="dashboard-number">16</p>
+                        <p>Registros cuya atención ha concluido.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="caption">Cifras ficticias utilizadas únicamente como ejemplo visual.</p>
+        </section>
+
+        <section class="component-section" aria-labelledby="titulo-funciones">
+            <h2 id="titulo-funciones">Funciones del sistema</h2>
+
+            <div class="dashboard-grid">
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>Registrar un hallazgo</h3>
+                        <p>Ingresa los datos del animal, el lugar donde fue encontrado y las condiciones observadas.</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>Consultar reportes</h3>
+                        <p>Revisa los registros disponibles y reconoce cuáles necesitan atención prioritaria.</p>
+                    </div>
+                </article>
+
+                <article class="animal-card">
+                    <div class="animal-card-content">
+                        <h3>Dar seguimiento</h3>
+                        <p>Organiza la información de cada caso y actualiza su situación conforme avance la atención.</p>
                     </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- Accesos rápidos -->
-        <section class="component-section" aria-labelledby="accesos">
-            <h2 id="accesos">Accesos rápidos</h2>
+        <section class="component-section" aria-labelledby="titulo-accesos">
+            <h2 id="titulo-accesos">Accesos directos</h2>
 
             <div class="quick-access">
-                <a href="reportar.html" class="btn btn-primary">
-                    Abrir formulario de nuevo rescate
-                </a>
-
-                <a href="rescates.html" class="btn btn-secondary">
-                    Consultar casos registrados
-                </a>
+                <a href="reportar.html" class="btn btn-primary">Crear nuevo reporte</a>
+                <a href="rescates.html" class="btn btn-secondary">Ver registros</a>
             </div>
         </section>
 
-        <!-- Nota importante -->
-        <aside class="alert alert-info" aria-labelledby="titulo-nota">
-            <h2 id="titulo-nota">Nota importante</h2>
-            <p>
-                Los casos de fauna silvestre deben ser comunicados a las
-                autoridades ambientales competentes. Este prototipo no
-                sustituye la atención veterinaria ni los protocolos oficiales.
-            </p>
+        <aside class="alert alert-info">
+            <h2>Información del prototipo</h2>
+            <p>Esta interfaz corresponde a una demostración académica. Los indicadores y registros mostrados son datos de ejemplo y no representan información almacenada en una base de datos.</p>
         </aside>
 
     </main>
 
-    <!-- Pie de página -->
     <footer class="footer">
-        <p>Huellas de Esperanza | Prototipo académico de HTML5</p>
-        <p>© 2026. Proyecto demostrativo sin almacenamiento de datos.</p>
+        <p>Gestión de Atención Animal | Prototipo académico</p>
+        <p>© 2026. Interfaz demostrativa.</p>
     </footer>
 
 </body>
 </html>
+
