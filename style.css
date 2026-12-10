@@ -1,15 +1,15 @@
 /* 
-VARIABLES DEL SISTEMA DE DISEÑO
+   1. VARIABLES DEL SISTEMA DE DISEÑO
  */
 
 :root {
-    /* Paleta corporativa */
+    /* Paleta principal */
     --color-primary: #2457A6;
     --color-dark: #163B67;
     --color-secondary: #E7A23B;
     --color-light: #DCE8F5;
 
-    /* Colores de estado */
+    /* Estados */
     --color-success: #23845B;
     --color-danger: #C63D45;
     --color-warning: #E7A23B;
@@ -31,8 +31,9 @@ VARIABLES DEL SISTEMA DE DISEÑO
     --shadow: 0 3px 12px rgba(22, 59, 103, 0.10);
 }
 
+
 /* 
-CONFIGURACIÓN GENERAL
+   2. CONFIGURACIÓN GENERAL
  */
 
 * {
@@ -69,8 +70,9 @@ p {
     margin-top: 0;
 }
 
+
 /* 
-ENCABEZADO
+   3. ENCABEZADO
  */
 
 .header {
@@ -91,8 +93,56 @@ ENCABEZADO
     color: var(--color-light);
 }
 
+
 /* 
-CONTENEDORES Y SECCIONES
+   4. NAVEGACIÓN PRINCIPAL
+ */
+
+.navbar {
+    padding: 10px 20px;
+    background-color: var(--color-dark);
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    display: block;
+    padding: 10px 18px;
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    color: var(--color-secondary);
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.nav-list a[aria-current="page"] {
+    color: var(--color-secondary);
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.nav-list a:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+
+/* 
+   5. CONTENEDORES Y SECCIONES
  */
 
 .container {
@@ -126,8 +176,9 @@ CONTENEDORES Y SECCIONES
     margin-top: 0;
 }
 
+
 /* 
-PALETA DE COLORES
+   6. PALETA DE COLORES DEL UI KIT
  */
 
 .color-grid {
@@ -183,8 +234,9 @@ PALETA DE COLORES
     background-color: var(--color-danger);
 }
 
+
 /* 
-BOTONES
+   7. BOTONES
  */
 
 .component-demo {
@@ -203,6 +255,8 @@ BOTONES
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: bold;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -222,6 +276,7 @@ BOTONES
 }
 
 .btn-primary:hover {
+    color: var(--color-white);
     background-color: var(--color-dark);
 }
 
@@ -245,8 +300,9 @@ BOTONES
     background-color: #A92D36;
 }
 
+
 /* 
-FORMULARIOS
+   8. FORMULARIOS DEL UI KIT
  */
 
 .form-demo {
@@ -266,7 +322,7 @@ FORMULARIOS
     color: var(--color-dark);
 }
 
-.form-group input,
+.form-group input:not([type="radio"]),
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -291,8 +347,9 @@ FORMULARIOS
     box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.15);
 }
 
+
 /* 
-TARJETAS DE ANIMALES
+   9. TARJETAS DE ANIMALES
  */
 
 .card-grid {
@@ -304,15 +361,17 @@ TARJETAS DE ANIMALES
 
 .animal-card {
     overflow: hidden;
+    height: 100%;
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .animal-card:hover {
     transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(22, 59, 103, 0.12);
 }
 
 .animal-card-content {
@@ -333,8 +392,9 @@ TARJETAS DE ANIMALES
     margin-top: 12px;
 }
 
+
 /* 
-ETIQUETAS Y ESTADOS
+   10. ETIQUETAS Y ESTADOS
  */
 
 .badge-group {
@@ -350,6 +410,7 @@ ETIQUETAS Y ESTADOS
     border-radius: 20px;
     font-size: 0.85rem;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .badge-high {
@@ -387,8 +448,9 @@ ETIQUETAS Y ESTADOS
     background-color: #DCE8F5;
 }
 
+
 /* 
-ALERTAS INFORMATIVAS
+   11. ALERTAS INFORMATIVAS
  */
 
 .alert {
@@ -422,8 +484,179 @@ ALERTAS INFORMATIVAS
     border-color: var(--color-success);
 }
 
+.alert h2 {
+    margin-top: 0;
+}
+
+
 /* 
-PIE DE PÁGINA
+   12. PANEL PRINCIPAL
+ */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.dashboard-grid .animal-card {
+    height: 100%;
+}
+
+.dashboard-number {
+    margin: 15px 0;
+    color: var(--color-primary);
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.caption {
+    display: block;
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.quick-access {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+
+/* 
+   13. FORMULARIO DE REGISTRO DE ANIMALES
+ */
+
+.form-section {
+    margin: 25px 0;
+    padding: 30px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.rescue-form {
+    width: 100%;
+}
+
+.form-fieldset {
+    min-width: 0;
+    margin-bottom: 25px;
+    padding: 22px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.form-fieldset legend {
+    padding: 0 10px;
+    color: var(--color-dark);
+    font-weight: 700;
+}
+
+.form-fieldset .form-group {
+    margin-bottom: 20px;
+}
+
+.form-fieldset .form-group > p {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+/* Opciones de selección */
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 12px;
+}
+
+.radio-group label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--color-primary);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* 
+   14. TABLA DE REGISTROS
+ */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.rescue-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.rescue-table caption {
+    padding: 18px;
+    color: var(--color-dark);
+    font-weight: 700;
+    text-align: left;
+}
+
+.rescue-table th,
+.rescue-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.rescue-table th {
+    color: var(--color-white);
+    background-color: var(--color-dark);
+}
+
+.rescue-table tbody tr:nth-child(even) {
+    background-color: var(--color-background);
+}
+
+.rescue-table tbody tr:hover {
+    background-color: var(--color-light);
+}
+
+.rescue-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 
+   15. PIE DE PÁGINA
  */
 
 .footer {
@@ -439,8 +672,89 @@ PIE DE PÁGINA
     font-size: 0.9rem;
 }
 
+
 /* 
-DISEÑO RESPONSIVE
+   16. RESPONSIVE: TABLETS Y MÓVILES
+ */
+
+@media (max-width: 767px) {
+
+    /* Navegación vertical */
+
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .nav-list li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-list a {
+        width: 100%;
+    }
+
+    /* Panel principal */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dashboard-number {
+        font-size: 2.3rem;
+    }
+
+    .quick-access {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .quick-access .btn {
+        width: 100%;
+    }
+
+    /* Formulario */
+
+    .form-section {
+        padding: 18px;
+    }
+
+    .form-fieldset {
+        padding: 16px;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    /* Tabla */
+
+    .rescue-table th,
+    .rescue-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+
+/* 
+   17. RESPONSIVE: PANTALLAS PEQUEÑAS
  */
 
 @media (max-width: 600px) {
@@ -451,6 +765,10 @@ DISEÑO RESPONSIVE
 
     .brand-name {
         font-size: 1.25rem;
+    }
+
+    .brand-description {
+        font-size: 0.9rem;
     }
 
     .container {
@@ -482,251 +800,5 @@ DISEÑO RESPONSIVE
 
     .card-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-
-
-/* 
-LAYOUT RESPONSIVE - DASHBOARD
- */
-
-/* Barra de navegación */
-.navbar {
-    background-color: #163B67;
-}
-
-.nav-list a {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.nav-list a:hover,
-.nav-list a:focus {
-    color: #E7A23B;
-}
-
-.nav-list a[aria-current="page"] {
-    color: #E7A23B;
-}
-
-
-/* Tarjetas del resumen */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.dashboard-grid .animal-card {
-    height: 100%;
-}
-
-/* Accesos rápidos */
-.quick-access {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    align-items: center;
-}
-
-/* Adaptación para móviles y tablets */
-@media (max-width: 767px) {
-    .nav-list {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .nav-list li {
-        width: 100%;
-        text-align: center;
-    }
-
-    .nav-list a {
-        display: block;
-        width: 100%;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .quick-access {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .quick-access .btn {
-        width: 100%;
-        text-align: center;
-    }
-}
-
-
-
-/* FORMULARIO DE RESCATE */
-
-.form-section {
-    background-color: #FFFFFF;
-    padding: 30px;
-    margin: 25px 0;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.rescue-form {
-    width: 100%;
-}
-
-.form-fieldset {
-    border: 1px solid #DCE8F5;
-    border-radius: 8px;
-    padding: 22px;
-    margin-bottom: 25px;
-    min-width: 0;
-}
-
-.form-fieldset legend {
-    color: #163B67;
-    font-weight: 700;
-    padding: 0 10px;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    color: #263449;
-}
-
-.form-group input:not([type="radio"]),
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #B8C8DA;
-    border-radius: 6px;
-    font: inherit;
-    background-color: #FFFFFF;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: 2px solid #2457A6;
-    outline-offset: 2px;
-}
-
-.radio-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin-top: 12px;
-}
-
-.radio-group label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 400;
-    cursor: pointer;
-}
-
-.radio-group input {
-    accent-color: #2457A6;
-}
-
-.form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-/* ADAPTACIÓN DEL FORMULARIO A MÓVILES */
-
-@media (max-width: 767px) {
-    .form-section {
-        padding: 18px;
-    }
-
-    .form-fieldset {
-        padding: 16px;
-    }
-
-    .radio-group {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .form-actions .btn {
-        width: 100%;
-    }
-}
-
-
-
-/* TABLA DE RESCATES */
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    background-color: #FFFFFF;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.rescue-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-.rescue-table caption {
-    padding: 18px;
-    font-weight: 700;
-    color: #163B67;
-    text-align: left;
-}
-
-.rescue-table th,
-.rescue-table td {
-    padding: 16px;
-    text-align: left;
-    border-bottom: 1px solid #DCE8F5;
-}
-
-.rescue-table th {
-    background-color: #163B67;
-    color: #FFFFFF;
-}
-
-.rescue-table tbody tr:nth-child(even) {
-    background-color: #F4F7FB;
-}
-
-.rescue-table tbody tr:hover {
-    background-color: #DCE8F5;
-}
-
-.rescue-table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* AJUSTES PARA PANTALLAS PEQUEÑAS */
-
-@media (max-width: 767px) {
-    .rescue-table th,
-    .rescue-table td {
-        padding: 12px;
-        font-size: 14px;
     }
 }
