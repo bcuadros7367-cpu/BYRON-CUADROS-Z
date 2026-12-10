@@ -1,104 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Formulario académico para registrar un nuevo caso de rescate animal.">
-    <title>Huellas de Esperanza | Reportar rescate</title>
+    <meta name="description" content="Formulario para registrar animales encontrados y solicitar atención.">
+    <title>Gestión de Atención Animal | Nuevo reporte</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
-        <p class="brand-name"><strong>HUELLAS DE ESPERANZA</strong></p>
-        <p class="brand-description">Sistema comunitario de control de rescate y adopción</p>
+        <p class="brand-name"><strong>GESTIÓN DE ATENCIÓN ANIMAL</strong></p>
+        <p class="brand-description">Registro, coordinación y seguimiento de casos</p>
     </header>
 
     <nav class="navbar" aria-label="Navegación principal">
         <ul class="nav-list">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html" aria-current="page">Reportar un rescate</a></li>
-            <li><a href="rescates.html">Casos registrados</a></li>
+            <li><a href="index.html">Panel principal</a></li>
+            <li><a href="reportar.html" aria-current="page">Nuevo reporte</a></li>
+            <li><a href="rescates.html">Consultar registros</a></li>
         </ul>
     </nav>
 
     <main class="container">
 
-        <section class="intro" aria-labelledby="titulo-formulario">
-            <h1 id="titulo-formulario">Registrar un nuevo rescate</h1>
-            <p>Complete los datos del animal encontrado. Los campos marcados como obligatorios deben contener información.</p>
+        <section class="intro" aria-labelledby="titulo-reporte">
+            <h1 id="titulo-reporte">Registrar un animal encontrado</h1>
+            <p>Proporciona la información para documentar el rescate y facilitar la organización de su atención.</p>
         </section>
 
-        <section class="form-section">
+        <section class="form-section" aria-label="Formulario de registro">
+
             <form class="rescue-form" action="#" method="get">
 
                 <fieldset class="form-fieldset">
-                    <legend>Identificación del caso</legend>
+                    <legend>1. Información del animal</legend>
 
                     <div class="form-group">
-                        <label for="titulo-caso">Nombre del caso:</label>
-                        <input type="text" id="titulo-caso" name="titulo_caso"
+                        <label for="nombre-animal">Nombre del caso:</label>
+                        <input type="text" id="nombre-animal" name="nombre_animal"
+                               placeholder="Ej. Kony"
                                minlength="3" maxlength="80" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="categoria">Especie:</label>
-                        <select id="categoria" name="categoria" required>
-                            <option value="">Seleccione una categoría</option>
-                            <option value="perros">Perros</option>
-                            <option value="gatos">Gatos</option>
-                            <option value="fauna-silvestre">Fauna silvestre</option>
+                        <label for="especie">Especie:</label>
+                        <select id="especie" name="especie" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="canino">Canina</option>
+                            <option value="felino">Felina</option>
+                            <option value="ave">Ave</option>
+                            <option value="otra">Otra</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad aproximada:</label>
+                        <input type="text" id="edad" name="edad"
+                               placeholder="Ej. 6 meses, adulto o desconocida"
+                               maxlength="40">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" name="sexo">
+                            <option value="">No identificado</option>
+                            <option value="macho">Macho</option>
+                            <option value="hembra">Hembra</option>
                         </select>
                     </div>
                 </fieldset>
 
                 <fieldset class="form-fieldset">
-                    <legend>Valoración inicial</legend>
+                    <legend>2. Lugar del hallazgo</legend>
 
                     <div class="form-group">
-                        <p>Seleccione el nivel de urgencia médica:</p>
+                        <label for="fecha">Fecha en que fue encontrado:</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ubicacion">Sector o dirección de referencia:</label>
+                        <input type="text" id="ubicacion" name="ubicacion"
+                               placeholder="Indica el sector, calle o barrio"
+                               minlength="3" maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referencia">Punto de referencia adicional:</label>
+                        <input type="text" id="referencia" name="referencia"
+                               placeholder="Ej. Cerca de un parque o establecimiento"
+                               maxlength="150">
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>3. Condición observada</legend>
+
+                    <div class="form-group">
+                        <p>¿En qué condición se encontró?</p>
 
                         <div class="radio-group">
                             <label>
-                                <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
-                                Alta
+                                <input type="radio" name="condicion" value="estable" required>
+                                Sin lesiones visibles
                             </label>
 
                             <label>
-                                <input type="radio" id="urgencia-media" name="urgencia" value="media">
-                                Media
+                                <input type="radio" name="condicion" value="herido">
+                                Presenta lesiones
                             </label>
 
                             <label>
-                                <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
-                                Baja
+                                <input type="radio" name="condicion" value="debilitado">
+                                Se observa debilitado
+                            </label>
+
+                            <label>
+                                <input type="radio" name="condicion" value="desconocido">
+                                No se pudo determinar
                             </label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="descripcion">Descripción del estado en que se encontró:</label>
-                        <textarea id="descripcion" name="descripcion"
-                                  rows="6" minlength="10" maxlength="1000" required></textarea>
+                        <label for="prioridad">Prioridad del reporte:</label>
+                        <select id="prioridad" name="prioridad" required>
+                            <option value="">Selecciona la prioridad</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observaciones">Descripción y observaciones:</label>
+                        <textarea id="observaciones" name="observaciones"
+                                  rows="6" minlength="10" maxlength="1000"
+                                  placeholder="Describe lo que observaste..."
+                                  required></textarea>
                     </div>
                 </fieldset>
 
+                <fieldset class="form-fieldset">
+                    <legend>4. Datos de contacto</legend>
+
+                    <div class="form-group">
+                        <label for="responsable">Nombre de quien realiza el reporte:</label>
+                        <input type="text" id="responsable" name="responsable"
+                               minlength="3" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Número de contacto:</label>
+                        <input type="tel" id="telefono" name="telefono"
+                               placeholder="Ej. 0991234567"
+                               pattern="[0-9+ ]{7,15}" required>
+                    </div>
+
+                </fieldset>
+
                 <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">Enviar reporte de prueba</button>
-                    <button type="reset" class="btn btn-secondary">Limpiar formulario</button>
+                    <button type="submit" class="btn btn-primary">Registrar información</button>
+                    <button type="reset" class="btn btn-secondary">Restablecer formulario</button>
                 </div>
 
             </form>
+
         </section>
 
-        <section class="component-section" aria-labelledby="consideraciones">
-            <h2 id="consideraciones">Antes de enviar</h2>
+        <section class="component-section" aria-labelledby="titulo-recomendacion">
+            <h2 id="titulo-recomendacion">Recomendaciones para el registro</h2>
 
             <div class="alert alert-info">
                 <ul>
-                    <li>Describa únicamente información observada o confirmada.</li>
-                    <li>No manipule animales silvestres o heridos si no cuenta con capacitación.</li>
-                    <li>Ante una emergencia, contacte a los servicios competentes.</li>
+                    <li>Proporciona datos claros y evita incluir información que no hayas comprobado.</li>
+                    <li>No intentes manipular animales que puedan representar un riesgo.</li>
+                    <li>Si existe peligro inmediato, contacta a los servicios o autoridades competentes.</li>
                 </ul>
             </div>
         </section>
@@ -106,8 +185,8 @@
     </main>
 
     <footer class="footer">
-        <p>Huellas de Esperanza | Prototipo académico de HTML5</p>
-        <p>© 2026. Proyecto demostrativo sin almacenamiento de datos.</p>
+        <p>Gestión de Atención Animal | Prototipo académico</p>
+        <p>© 2026. BACZ.</p>
     </footer>
 
 </body>
