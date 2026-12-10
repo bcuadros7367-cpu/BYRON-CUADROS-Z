@@ -1,36 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sistema de diseño y componentes visuales de Huellas de Esperanza.">
-    <title>Huellas de Esperanza | Design System</title>
+    <meta name="description" content="Sistema de diseño de Gestión de Atención Animal.">
+    <title>Gestión de Atención Animal | Sistema de diseño</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Encabezado principal -->
     <header class="header">
-        <p class="brand-name"><strong>HUELLAS DE ESPERANZA</strong></p>
-        <p class="brand-description">Sistema comunitario de control de rescate y adopción</p>
+        <p class="brand-name"><strong>GESTIÓN DE ATENCIÓN ANIMAL</strong></p>
+        <p class="brand-description">Registro, coordinación y seguimiento de casos</p>
     </header>
 
     <main class="container">
 
         <!-- Presentación -->
         <section class="intro" aria-labelledby="titulo-principal">
-            <h1 id="titulo-principal">Sistema de diseño de Huellas de Esperanza</h1>
+            <h1 id="titulo-principal">Sistema de diseño</h1>
             <p>
-                Colección de componentes visuales reutilizables para organizar
-                la información, registrar reportes y facilitar el seguimiento
-                comunitario de animales rescatados.
+                Conjunto de elementos visuales utilizados para mantener
+                una apariencia uniforme en las páginas de Gestión de
+                Atención Animal.
             </p>
         </section>
 
         <!-- 1. Paleta de colores -->
         <section class="component-section" aria-labelledby="titulo-colores">
             <h2 id="titulo-colores">1. Paleta de colores</h2>
-            <p>Colores establecidos para mantener una identidad visual uniforme en el sistema.</p>
+            <p>Colores utilizados para identificar las diferentes secciones y estados del sistema.</p>
 
             <div class="color-grid">
                 <article class="color-item">
@@ -74,11 +75,11 @@
         <!-- 2. Botones -->
         <section class="component-section" aria-labelledby="titulo-botones">
             <h2 id="titulo-botones">2. Botones</h2>
-            <p>Elementos para ejecutar acciones dentro del sistema de rescate.</p>
+            <p>Elementos visuales para representar acciones dentro del sistema.</p>
 
             <div class="component-demo">
-                <button type="button" class="btn btn-primary">Enviar reporte de prueba</button>
-                <button type="button" class="btn btn-secondary">Consultar casos</button>
+                <button type="button" class="btn btn-primary">Registrar reporte</button>
+                <button type="button" class="btn btn-secondary">Consultar registros</button>
                 <button type="button" class="btn btn-danger">Eliminar registro</button>
             </div>
         </section>
@@ -86,29 +87,30 @@
         <!-- 3. Formularios -->
         <section class="component-section" aria-labelledby="titulo-formularios">
             <h2 id="titulo-formularios">3. Campos de formulario</h2>
-            <p>Campos utilizados para registrar la información inicial del animal encontrado.</p>
+            <p>Componentes utilizados para recopilar información de los animales encontrados.</p>
 
             <form class="form-demo" action="#" method="get">
                 <div class="form-group">
-                    <label for="titulo-caso">Título del caso o nombre provisional:</label>
-                    <input type="text" id="titulo-caso" name="titulo_caso"
-                        placeholder="Ej. Canela" minlength="3" maxlength="80">
+                    <label for="nombre-animal">Nombre provisional:</label>
+                    <input type="text" id="nombre-animal" name="nombre_animal"
+                        placeholder="Ej. Luna" minlength="3" maxlength="80">
                 </div>
 
                 <div class="form-group">
-                    <label for="categoria">Categoría del animal:</label>
-                    <select id="categoria" name="categoria">
-                        <option value="">Seleccione una categoría</option>
-                        <option value="perros">Perros</option>
-                        <option value="gatos">Gatos</option>
-                        <option value="fauna-silvestre">Fauna silvestre</option>
+                    <label for="especie">Especie:</label>
+                    <select id="especie" name="especie">
+                        <option value="">Seleccione una opción</option>
+                        <option value="canina">Canina</option>
+                        <option value="felina">Felina</option>
+                        <option value="ave">Ave</option>
+                        <option value="otra">Otra</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="descripcion">Descripción del estado en que se encontró:</label>
+                    <label for="descripcion">Descripción del hallazgo:</label>
                     <textarea id="descripcion" name="descripcion" rows="4"
-                        placeholder="Describa la situación del animal..."></textarea>
+                        placeholder="Describa la situación observada..."></textarea>
                 </div>
 
                 <div class="component-demo">
@@ -120,39 +122,39 @@
 
         <!-- 4. Tarjetas -->
         <section class="component-section" aria-labelledby="titulo-tarjetas">
-            <h2 id="titulo-tarjetas">4. Tarjetas de animales</h2>
-            <p>Contenedores visuales para presentar los datos principales de cada caso registrado.</p>
+            <h2 id="titulo-tarjetas">4. Tarjetas informativas</h2>
+            <p>Contenedores para presentar información resumida de los registros.</p>
 
             <div class="card-grid">
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <span class="badge badge-high">Urgencia alta</span>
-                        <h3>Canela</h3>
-                        <p><strong>Código:</strong> HE-001</p>
-                        <p><strong>Categoría:</strong> Perros</p>
-                        <p><strong>Estado:</strong> Valoración inicial pendiente</p>
+                        <span class="badge badge-high">Prioridad alta</span>
+                        <h3>Registro RA-101</h3>
+                        <p><strong>Animal:</strong> Perro adulto</p>
+                        <p><strong>Ubicación:</strong> Sector Central</p>
+                        <p><strong>Estado:</strong> Pendiente</p>
                         <button type="button" class="btn btn-primary">Consultar caso</button>
                     </div>
                 </article>
 
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <span class="badge badge-medium">Urgencia media</span>
-                        <h3>Bigotes</h3>
-                        <p><strong>Código:</strong> HE-002</p>
-                        <p><strong>Categoría:</strong> Gatos</p>
-                        <p><strong>Estado:</strong> En observación</p>
+                        <span class="badge badge-medium">Prioridad media</span>
+                        <h3>Registro RA-102</h3>
+                        <p><strong>Animal:</strong> Gato joven</p>
+                        <p><strong>Ubicación:</strong> Barrio Norte</p>
+                        <p><strong>Estado:</strong> En seguimiento</p>
                         <button type="button" class="btn btn-primary">Consultar caso</button>
                     </div>
                 </article>
 
                 <article class="animal-card">
                     <div class="animal-card-content">
-                        <span class="badge badge-high">Urgencia alta</span>
-                        <h3>Ave juvenil</h3>
-                        <p><strong>Código:</strong> HE-003</p>
-                        <p><strong>Categoría:</strong> Fauna silvestre</p>
-                        <p><strong>Estado:</strong> Derivación a autoridad competente</p>
+                        <span class="badge badge-low">Prioridad baja</span>
+                        <h3>Registro RA-103</h3>
+                        <p><strong>Animal:</strong> Perro pequeño</p>
+                        <p><strong>Ubicación:</strong> Sector Comercial</p>
+                        <p><strong>Estado:</strong> Atendido</p>
                         <button type="button" class="btn btn-primary">Consultar caso</button>
                     </div>
                 </article>
@@ -161,8 +163,8 @@
 
         <!-- 5. Etiquetas -->
         <section class="component-section" aria-labelledby="titulo-etiquetas">
-            <h2 id="titulo-etiquetas">5. Etiquetas de urgencia y estado</h2>
-            <p>Indicadores visuales para identificar la prioridad y situación de los casos registrados.</p>
+            <h2 id="titulo-etiquetas">5. Etiquetas de prioridad y estado</h2>
+            <p>Indicadores visuales para identificar la prioridad y situación de los registros.</p>
 
             <div class="badge-group">
                 <span class="badge badge-high">Alta</span>
@@ -170,35 +172,35 @@
                 <span class="badge badge-low">Baja</span>
             </div>
 
-            <h3>Estados del caso</h3>
+            <h3>Estados del registro</h3>
 
             <div class="badge-group">
-                <span class="badge badge-pending">Valoración inicial pendiente</span>
-                <span class="badge badge-observation">En observación</span>
-                <span class="badge badge-success">Rescatado</span>
-                <span class="badge badge-info">Derivación a autoridad competente</span>
+                <span class="badge badge-pending">Pendiente</span>
+                <span class="badge badge-observation">En seguimiento</span>
+                <span class="badge badge-success">Atendido</span>
+                <span class="badge badge-info">Derivado</span>
             </div>
         </section>
 
         <!-- 6. Alertas -->
         <section class="component-section" aria-labelledby="titulo-alertas">
             <h2 id="titulo-alertas">6. Alertas informativas</h2>
-            <p>Mensajes para comunicar información importante durante el proceso de atención.</p>
+            <p>Mensajes visuales para comunicar información importante al usuario.</p>
 
             <div class="alert alert-info" role="status">
-                <strong>Información:</strong> El reporte ha sido registrado correctamente.
+                <strong>Información:</strong> El registro se encuentra disponible para consulta.
             </div>
 
             <div class="alert alert-warning" role="status">
-                <strong>Advertencia:</strong> Los animales silvestres deben ser derivados a las autoridades competentes.
+                <strong>Advertencia:</strong> Algunos casos requieren atención prioritaria.
             </div>
 
             <div class="alert alert-danger" role="alert">
-                <strong>Atención prioritaria:</strong> Este caso requiere valoración profesional.
+                <strong>Atención:</strong> Se requiere revisar la información del reporte.
             </div>
 
             <div class="alert alert-success" role="status">
-                <strong>Proceso completado:</strong> El caso ha sido atendido satisfactoriamente.
+                <strong>Proceso completado:</strong> El registro ha sido atendido.
             </div>
         </section>
 
@@ -206,9 +208,10 @@
 
     <!-- Pie de página -->
     <footer class="footer">
-        <p>Huellas de Esperanza | Prototipo académico de HTML5</p>
-        <p>© 2026. Proyecto demostrativo sin almacenamiento de datos.</p>
+        <p>Gestión de Atención Animal | Prototipo académico</p>
+        <p>© 2026. BACZ.</p>
     </footer>
 
 </body>
 </html>
+
