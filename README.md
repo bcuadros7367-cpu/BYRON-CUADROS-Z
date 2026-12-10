@@ -1,7 +1,7 @@
-## Huellas de Esperanza
+## GESTIÓN DE RESCATE Y ADOPCIÓN ANIMAL
 ## Sistema de diseño (Design System)
-Este proyecto contiene un sistema de diseño desarrollado para **Huellas de Esperanza**, un prototipo académico de un sistema comunitario de control de rescate y adopción animal.
-El propósito definir visualmente el estilo y colores del sistema de rescates con componentes reutilizables utilizando CSS3.
+Este proyecto contiene un sistema de diseño desarrollado para la Gestión de rescate y adopción animal como un prototipo académico.
+El propósito es definir visualmente el estilo y colores del sistema de rescates con componentes reutilizables utilizando CSS3.
 
 ## Tecnologías:
 - **HTML5:** estructura y organización del contenido.
@@ -43,5 +43,5 @@ Este sistema de diseño forma parte de un prototipo académico. Los componentes 
 
 ---
 
-**Huellas de Esperanza  Prototipo académico de HTML5**
-© 2026. Proyecto demostrativo sin almacenamiento de datos.
+**Gestión de rescate y adopción animal  Prototipo académico de HTML5**
+© 2026. BACZ.
