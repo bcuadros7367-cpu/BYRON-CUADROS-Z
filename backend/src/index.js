@@ -13,7 +13,15 @@ const rescateRoutes = require('./routes/rescateRoutes');
 const app = express();
 
 // Configuración de middlewares
-app.use(cors({ origin: 'http://localhost:4200' }));
+// Permitir conexiones desde el frontend local y de producción
+const origenesPermitidos = [
+    'http://localhost:4200',
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+    origin: origenesPermitidos
+}));
 app.use(express.json());
 
 // Configurar el puerto del servidor

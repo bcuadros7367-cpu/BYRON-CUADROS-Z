@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, isDevMode } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Rescate } from '../models/rescate';
@@ -12,7 +12,10 @@ export class RescateService {
   private http = inject(HttpClient);
 
   // Dirección local de la API REST
-  private apiUrl = 'http://localhost:3000/rescates';
+// Dirección de la API según el entorno de ejecución
+private apiUrl = isDevMode()
+  ? 'http://localhost:3000/rescates'
+  : 'https://backend-production-d4ad4db1.up.railway.app/rescates';
 
   // Obtener todos los rescates
   obtenerRescates(): Observable<Rescate[]> {
