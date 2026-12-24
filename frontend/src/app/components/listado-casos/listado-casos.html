@@ -1,0 +1,253 @@
+<!-- Encabezado -->
+<section class="cabecera-listado">
+
+  <div>
+    <h2>Listado de casos</h2>
+    <p>Consulta y administra los expedientes de rescate.</p>
+  </div>
+
+  <a routerLink="/registrar" class="btn-nuevo">
+    + Registrar rescate
+  </a>
+
+</section>
+
+<!-- Mensajes -->
+@if (mensaje()) {
+  <div class="alerta-exito" role="status">
+    ✓ {{ mensaje() }}
+  </div>
+}
+
+@if (error()) {
+  <div class="alerta-error" role="alert">
+    {{ error() }}
+  </div>
+}
+
+<!-- Filtros y buscador -->
+<section class="panel-filtros">
+
+  <div class="campo-filtro">
+    <label for="busqueda">Buscar rescate</label>
+
+    <input
+      id="busqueda"
+      type="search"
+      placeholder="Buscar por título o descripción..."
+      [(ngModel)]="busqueda">
+  </div>
+
+  <div class="campo-filtro">
+    <label for="categoria">Categoría</label>
+
+    <select id="categoria" [(ngModel)]="filtroCategoria">
+      <option value="">Todas</option>
+      <option value="Perro">Perro</option>
+      <option value="Gato">Gato</option>
+      <option value="Silvestre">Silvestre</option>
+    </select>
+  </div>
+
+  <div class="campo-filtro">
+    <label for="estado">Estado</label>
+
+    <select id="estado" [(ngModel)]="filtroEstado">
+      <option value="">Todos</option>
+      <option value="Rescatado">Rescatado</option>
+      <option value="En Tratamiento">En Tratamiento</option>
+      <option value="En Adopción">En Adopción</option>
+      <option value="Adoptado">Adoptado</option>
+    </select>
+  </div>
+
+  <button class="btn-limpiar" (click)="limpiarFiltros()">
+    Limpiar filtros
+  </button>
+
+</section>
+
+<!-- Formulario de edición -->
+@if (rescateEditando(); as seleccionado) {
+
+  <section class="panel-edicion">
+
+    <h3>Actualizar expediente</h3>
+
+    <p>{{ seleccionado.titulo }}</p>
+
+    <div class="campos-edicion">
+
+      <div class="campo-filtro">
+        <label for="editarEstado">Estado</label>
+
+        <select
+          id="editarEstado"
+          [(ngModel)]="seleccionado.estado">
+
+          <option value="Rescatado">Rescatado</option>
+          <option value="En Tratamiento">En Tratamiento</option>
+          <option value="En Adopción">En Adopción</option>
+          <option value="Adoptado">Adoptado</option>
+
+        </select>
+      </div>
+
+      <div class="campo-filtro">
+        <label for="editarUrgencia">Urgencia</label>
+
+        <select
+          id="editarUrgencia"
+          [(ngModel)]="seleccionado.urgencia">
+
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+
+        </select>
+      </div>
+
+    </div>
+
+    <div class="acciones-edicion">
+
+      <button
+        class="btn-limpiar"
+        [disabled]="procesando()"
+        (click)="cancelarEdicion()">
+        Cancelar
+      </button>
+
+      <button
+        class="btn-nuevo"
+        [disabled]="procesando()"
+        (click)="guardarCambios()">
+        Guardar cambios
+      </button>
+
+    </div>
+
+  </section>
+}
+
+<!-- Tabla de expedientes -->
+<section class="panel-tabla">
+
+  <div class="titulo-tabla">
+    <h3>Expedientes registrados</h3>
+
+<span class="contador">
+  {{ rescatesFiltrados.length }}
+  {{ rescatesFiltrados.length === 1 ? 'registro' : 'registros' }}
+</span>
+  </div>
+
+  @if (cargando()) {
+
+    <p class="sin-registros">Cargando registros...</p>
+
+  } @else {
+
+    <div class="tabla-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Animal / Caso</th>
+            <th>Categoría</th>
+            <th>Urgencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (rescate of rescatesFiltrados;
+                track rescate._id) {
+
+            <tr>
+
+              <td>
+                <div class="animal">
+
+                  <span class="icono-animal">
+                    @switch (rescate.categoria) {
+                      @case ('Perro') { 🐶 }
+                      @case ('Gato') { 🐱 }
+                      @case ('Silvestre') { 🦎 }
+                    }
+                  </span>
+
+                  <div>
+                    <strong>{{ rescate.titulo }}</strong>
+
+                    <p class="descripcion">
+                      {{ rescate.descripcion }}
+                    </p>
+                  </div>
+
+                </div>
+              </td>
+
+              <td>{{ rescate.categoria }}</td>
+
+              <td>
+                <span
+                  class="etiqueta"
+                  [class.alta]="rescate.urgencia === 'Alta'"
+                  [class.media]="rescate.urgencia === 'Media'"
+                  [class.baja]="rescate.urgencia === 'Baja'">
+
+                  {{ rescate.urgencia }}
+
+                </span>
+              </td>
+
+              <td>
+                <span class="estado">
+                  {{ rescate.estado }}
+                </span>
+              </td>
+
+              <td>
+                <div class="acciones">
+
+                  <button
+                    class="btn-editar"
+                    [disabled]="procesando()"
+                    (click)="editarRescate(rescate)">
+                    Editar
+                  </button>
+
+                  <button
+                    class="btn-eliminar"
+                    [disabled]="procesando() || !!rescateEditando()"
+                    (click)="eliminarRescate(rescate)">
+                    Eliminar
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="5" class="sin-registros">
+                No se encontraron registros.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+  }
+
+</section>

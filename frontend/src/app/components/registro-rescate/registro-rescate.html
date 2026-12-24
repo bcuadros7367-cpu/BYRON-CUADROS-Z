@@ -1,0 +1,152 @@
+<!-- Encabezado -->
+<section class="encabezado-registro">
+  <h2>Registrar rescate</h2>
+  <p>Ingrese la información del animal encontrado.</p>
+</section>
+
+<!-- Contenedor del formulario -->
+<section class="contenedor-formulario">
+
+  <div class="titulo-formulario">
+    <h3>🐾 Información del rescate</h3>
+    <p>Los campos marcados con * son obligatorios.</p>
+  </div>
+
+  <!-- Mensaje de registro exitoso -->
+  @if (mensaje()) {
+    <div class="alerta-exito" role="status">
+      ✓ {{ mensaje() }}
+    </div>
+  }
+
+  <!-- Mensaje de error -->
+  @if (error()) {
+    <div class="alerta-error" role="alert">
+      {{ error() }}
+    </div>
+  }
+
+  <form #formulario="ngForm" (ngSubmit)="guardarRescate()">
+
+    <!-- Título -->
+    <div class="campo">
+
+      <label for="titulo">Título del rescate *</label>
+
+      <input
+        type="text"
+        id="titulo"
+        name="titulo"
+        [(ngModel)]="rescate.titulo"
+        placeholder="Ej. Perro encontrado en la vía pública"
+        maxlength="150"
+        required>
+
+    </div>
+
+    <!-- Categoría y urgencia -->
+    <div class="fila-campos">
+
+      <div class="campo">
+
+        <label for="categoria">Categoría *</label>
+
+        <select
+          id="categoria"
+          name="categoria"
+          [(ngModel)]="rescate.categoria"
+          required>
+
+          <option value="Perro">Perro</option>
+          <option value="Gato">Gato</option>
+          <option value="Silvestre">Silvestre</option>
+
+        </select>
+
+      </div>
+
+      <div class="campo">
+
+        <label for="urgencia">Nivel de urgencia *</label>
+
+        <select
+          id="urgencia"
+          name="urgencia"
+          [(ngModel)]="rescate.urgencia"
+          required>
+
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- Estado -->
+    <div class="campo">
+
+      <label for="estado">Estado del animal *</label>
+
+      <select
+        id="estado"
+        name="estado"
+        [(ngModel)]="rescate.estado"
+        required>
+
+        <option value="Rescatado">Rescatado</option>
+
+        <option value="En Tratamiento">
+          En Tratamiento
+        </option>
+
+        <option value="En Adopción">
+          En Adopción
+        </option>
+
+        <option value="Adoptado">Adoptado</option>
+
+      </select>
+
+    </div>
+
+    <!-- Descripción -->
+    <div class="campo">
+
+      <label for="descripcion">Descripción *</label>
+
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        [(ngModel)]="rescate.descripcion"
+        placeholder="Describa las características del animal, su condición y el lugar donde fue encontrado."
+        rows="5"
+        maxlength="1500"
+        required>
+      </textarea>
+
+    </div>
+
+    <!-- Acciones del formulario -->
+    <div class="acciones">
+
+      <a routerLink="/dashboard" class="boton-cancelar">
+        Cancelar
+      </a>
+
+      <button
+        type="submit"
+        class="boton-guardar"
+        [disabled]="guardando() || formulario.invalid">
+
+        {{ guardando() ? 'Guardando...' : 'Guardar rescate' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

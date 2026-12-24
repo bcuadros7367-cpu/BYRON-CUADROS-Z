@@ -1,0 +1,21 @@
+/* Importar el sistema de diseño de la Unidad 3 */
+@import './unidad3.css';
+
+/* Configuración general de la aplicación */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Contenedor principal */
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}/* You can add global styles to this file, and also import other style files */

@@ -1,0 +1,464 @@
+/* Encabezado */
+.cabecera-listado,
+.titulo-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.cabecera-listado h2 {
+    color: var(--color-dark);
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.cabecera-listado p {
+    color: var(--color-muted);
+    margin: 0;
+}
+
+/* Contenedores */
+.panel-filtros,
+.panel-tabla,
+.panel-edicion {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+/* Filtros */
+.panel-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 18px;
+    align-items: end;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-filtro label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.campo-filtro input,
+.campo-filtro select {
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: white;
+    width: 100%;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-light);
+}
+
+/* Botones */
+button,
+.btn-nuevo {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.btn-nuevo {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-nuevo:hover {
+    background: var(--color-dark);
+}
+
+.btn-limpiar {
+    background: var(--color-light);
+    color: var(--color-dark);
+}
+
+.btn-limpiar:hover {
+    background: var(--color-border);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tabla */
+.titulo-tabla h3,
+.panel-edicion h3 {
+    margin: 0;
+    color: var(--color-dark);
+    font-size: 20px;
+}
+
+.contador {
+    background: var(--color-light);
+    color: var(--color-dark);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+thead {
+    background: var(--color-dark);
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    color: white;
+    font-size: 14px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+tbody tr:hover {
+    background: var(--color-background);
+}
+
+.animal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.animal strong {
+    color: var(--color-dark);
+    overflow-wrap: anywhere;
+}
+
+.icono-animal {
+    font-size: 28px;
+}
+
+.descripcion {
+    font-size: 13px;
+    color: var(--color-muted);
+    margin: 6px 0 0;
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+/* Indicadores de urgencia */
+.etiqueta,
+.estado {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.alta {
+    background: #fde8e8;
+    color: #a51e2e;
+}
+
+.media {
+    background: #fff1d5;
+    color: #875000;
+}
+
+.baja {
+    background: #dcf5e7;
+    color: #16633e;
+}
+
+.estado {
+    background: var(--color-light);
+    color: var(--color-dark);
+}
+
+/* Acciones */
+.acciones,
+.acciones-edicion {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar,
+.btn-eliminar {
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+.btn-editar {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-eliminar {
+    background: var(--color-danger);
+    color: white;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover {
+    filter: brightness(0.85);
+}
+
+/* Edición */
+.panel-edicion {
+    border-left: 5px solid var(--color-secondary);
+}
+
+.campos-edicion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.acciones-edicion {
+    justify-content: flex-end;
+}
+
+/* Mensajes */
+.alerta-exito,
+.alerta-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.alerta-exito {
+    background: #dcf5e7;
+    color: #16633e;
+}
+
+.alerta-error {
+    background: #fde8e8;
+    color: #982333;
+}
+
+.sin-registros {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-muted);
+}
+
+/* Diseño adaptable */
+@media (max-width: 900px) {
+    .panel-filtros {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .panel-filtros,
+    .campos-edicion {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-tabla,
+    .panel-filtros,
+    .panel-edicion {
+        padding: 16px;
+    }
+
+    .cabecera-listado {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-nuevo {
+        text-align: center;
+    }
+
+    .acciones-edicion {
+        flex-direction: column-reverse;
+    }
+    /* Adaptación del listado a dispositivos móviles */
+@media (max-width: 767px) {
+
+    .tabla-responsive {
+        overflow-x: visible;
+    }
+
+    /* Convertir la tabla en tarjetas */
+    .tabla-responsive table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tabla-responsive thead {
+        display: none;
+    }
+
+    .tabla-responsive tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* Tarjeta individual de rescate */
+    .tabla-responsive tbody tr {
+        display: block;
+        width: 100%;
+        background-color: white;
+        border: 1px solid var(--color-border);
+        border-top: 4px solid var(--color-primary);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    .tabla-responsive tbody tr:hover {
+        background-color: white;
+    }
+
+    /* Distribución de la información */
+    .tabla-responsive tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 14px;
+        gap: 10px;
+        text-align: right;
+    }
+
+    /* Información del animal */
+    .tabla-responsive tbody td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 0;
+    }
+
+    .animal {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .animal > div {
+        min-width: 0;
+    }
+
+    .icono-animal {
+        font-size: 30px;
+        background-color: var(--color-background);
+        padding: 8px;
+        border-radius: 10px;
+    }
+
+    .animal strong {
+        display: block;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-dark);
+    }
+
+    .descripcion {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 8px;
+        color: var(--color-muted);
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas descriptivas */
+    .tabla-responsive td:nth-child(2)::before {
+        content: "Categoría";
+    }
+
+    .tabla-responsive td:nth-child(3)::before {
+        content: "Urgencia";
+    }
+
+    .tabla-responsive td:nth-child(4)::before {
+        content: "Estado";
+    }
+
+    .tabla-responsive td::before {
+        font-weight: 600;
+        color: var(--color-dark);
+        text-align: left;
+    }
+
+    /* Botones de acciones */
+    .tabla-responsive tbody td:last-child {
+        display: block;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .acciones {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    .btn-editar,
+    .btn-eliminar {
+        flex: 1;
+        padding: 13px 8px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    /* Contenedor del listado */
+    .panel-tabla {
+        padding: 14px;
+    }
+
+    .titulo-tabla {
+        margin-bottom: 20px;
+    }
+
+    .titulo-tabla h3 {
+        font-size: 18px;
+    }
+
+    .tabla-responsive .sin-registros {
+        text-align: center;
+        padding: 20px 0;
+    }
+}
+}

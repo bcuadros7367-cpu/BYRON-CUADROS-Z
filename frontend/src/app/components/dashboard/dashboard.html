@@ -1,0 +1,119 @@
+<!-- Encabezado del Dashboard -->
+<section class="cabecera-dashboard">
+
+  <div>
+    <h2>Panel de control</h2>
+    <p>Resumen general de los rescates de animales.</p>
+  </div>
+
+  <a routerLink="/registrar" class="boton-registro">
+    + Registrar rescate
+  </a>
+
+</section>
+
+<!-- Indicador de carga -->
+@if (cargando()) {
+  <p class="mensaje">Cargando información...</p>
+}
+
+<!-- Mensaje de error -->
+@if (error()) {
+  <div class="mensaje-error" role="alert">
+    <p>No se pudo establecer conexión con el servidor.</p>
+    <button (click)="cargarRescates()">Reintentar</button>
+  </div>
+}
+
+@if (!cargando() && !error()) {
+
+  <!-- Tarjetas estadísticas -->
+  <section class="estadisticas">
+
+    <article class="tarjeta azul">
+      <span class="icono">🐾</span>
+      <div>
+        <h3>Total de rescates</h3>
+        <strong>{{ rescates().length }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta naranja">
+      <span class="icono">🩺</span>
+      <div>
+        <h3>En tratamiento</h3>
+        <strong>{{ contarEstado('En Tratamiento') }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta celeste">
+      <span class="icono">🏠</span>
+      <div>
+        <h3>En adopción</h3>
+        <strong>{{ contarEstado('En Adopción') }}</strong>
+      </div>
+    </article>
+
+    <article class="tarjeta verde">
+      <span class="icono">💚</span>
+      <div>
+        <h3>Adoptados</h3>
+        <strong>{{ contarEstado('Adoptado') }}</strong>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Últimos registros -->
+  <section class="panel-recientes">
+
+    <div class="titulo-recientes">
+      <h2>Rescates recientes</h2>
+
+      <a routerLink="/rescates">
+        Ver todos →
+      </a>
+    </div>
+
+    @for (rescate of rescates().slice(0, 5);
+          track rescate._id) {
+
+      <article class="registro">
+
+        <div class="datos-animal">
+
+          <span class="animal-icono">
+            @switch (rescate.categoria) {
+              @case ('Perro') { 🐶 }
+              @case ('Gato') { 🐱 }
+              @case ('Silvestre') { 🦎 }
+            }
+          </span>
+
+          <div>
+            <h3>{{ rescate.titulo }}</h3>
+            <p>
+              {{ rescate.categoria }} ·
+              Urgencia {{ rescate.urgencia }}
+            </p>
+          </div>
+
+        </div>
+
+        <span class="etiqueta-estado">
+          {{ rescate.estado }}
+        </span>
+
+      </article>
+
+    } @empty {
+
+      <p class="mensaje">
+        Todavía no existen animales registrados.
+      </p>
+
+    }
+
+  </section>
+
+}

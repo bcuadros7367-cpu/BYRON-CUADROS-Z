@@ -1,0 +1,229 @@
+/* Encabezado del panel */
+.cabecera-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.cabecera-dashboard h2 {
+    color: var(--color-dark);
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.cabecera-dashboard p {
+    color: var(--color-muted);
+    margin: 0;
+}
+
+/* Botón de registro */
+.boton-registro {
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.boton-registro:hover {
+    background-color: var(--color-dark);
+}
+
+/* Distribución de tarjetas */
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+/* Tarjetas estadísticas */
+.tarjeta {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid;
+    transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.tarjeta h3 {
+    font-size: 15px;
+    color: var(--color-muted);
+    margin: 0 0 8px;
+}
+
+.tarjeta strong {
+    font-size: 32px;
+    color: var(--color-dark);
+}
+
+.icono {
+    font-size: 35px;
+}
+
+/* Colores del sistema de diseño */
+.azul {
+    border-left-color: var(--color-primary);
+}
+
+.naranja {
+    border-left-color: var(--color-secondary);
+}
+
+.celeste {
+    border-left-color: var(--color-info);
+}
+
+.verde {
+    border-left-color: var(--color-success);
+}
+
+/* Panel de registros recientes */
+.panel-recientes {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.titulo-recientes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.titulo-recientes h2 {
+    color: var(--color-dark);
+    font-size: 21px;
+    margin: 0;
+}
+
+.titulo-recientes a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.titulo-recientes a:hover {
+    text-decoration: underline;
+}
+
+/* Registros individuales */
+.registro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.datos-animal {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow-wrap: anywhere;
+}
+
+.animal-icono {
+    font-size: 30px;
+    background: var(--color-background);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.registro h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+    color: var(--color-dark);
+}
+
+.registro p {
+    color: var(--color-muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Etiqueta de estado */
+.etiqueta-estado {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Mensajes de carga y error */
+.mensaje {
+    text-align: center;
+    padding: 25px;
+    color: var(--color-muted);
+}
+
+.mensaje-error {
+    background-color: #fde8e8;
+    color: #982333;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.mensaje-error button {
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Diseño adaptable para tabletas */
+@media (max-width: 1000px) {
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Diseño adaptable para celulares */
+@media (max-width: 600px) {
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecera-dashboard {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .boton-registro {
+        text-align: center;
+    }
+
+    .registro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .panel-recientes {
+        padding: 18px;
+    }
+}

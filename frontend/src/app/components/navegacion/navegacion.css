@@ -1,0 +1,100 @@
+/* Encabezado */
+.encabezado {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 20px 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Distribución del menú */
+.contenedor-menu {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* Identidad visual */
+.identidad {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    font-size: 36px;
+    background-color: var(--color-white);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.identidad h1 {
+    color: var(--color-white);
+    font-size: 21px;
+    margin: 0;
+}
+
+.identidad p {
+    color: var(--color-light);
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+/* Enlaces de navegación */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-principal a {
+    text-decoration: none;
+    color: var(--color-white);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.menu-principal a:hover {
+    background-color: var(--color-primary);
+}
+
+/* Identificar la página seleccionada */
+.menu-principal a.activo {
+    background-color: var(--color-secondary);
+    color: var(--color-dark);
+}
+
+.menu-principal a:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* Diseño adaptable para dispositivos móviles */
+@media (max-width: 767px) {
+
+    .contenedor-menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-principal {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .menu-principal a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .identidad h1 {
+        font-size: 18px;
+    }
+}
