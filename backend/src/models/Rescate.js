@@ -4,21 +4,25 @@ const mongoose = require('mongoose');
 // Definir el esquema de los rescates
 const rescateSchema = new mongoose.Schema({
 
-    // Título del caso de rescate
+    // Título del expediente
     titulo: {
         type: String,
         required: [true, 'El título es obligatorio'],
-        trim: true
+        trim: true,
+        minLength: [5, 'El título debe tener al menos 5 caracteres'],
+        maxLength: [150, 'El título no puede superar los 150 caracteres']
     },
 
-    // Descripción del animal y su situación
+    // Descripción del rescate
     descripcion: {
         type: String,
         required: [true, 'La descripción es obligatoria'],
-        trim: true
+        trim: true,
+        minLength: [10, 'La descripción debe tener al menos 10 caracteres'],
+        maxLength: [1500, 'La descripción no puede superar los 1500 caracteres']
     },
 
-    // Clasificación del animal
+    // Categorías permitidas
     categoria: {
         type: String,
         required: [true, 'La categoría es obligatoria'],
@@ -28,7 +32,7 @@ const rescateSchema = new mongoose.Schema({
         }
     },
 
-    // Nivel de urgencia del rescate
+    // Niveles de urgencia permitidos
     urgencia: {
         type: String,
         required: [true, 'La urgencia es obligatoria'],
@@ -38,7 +42,7 @@ const rescateSchema = new mongoose.Schema({
         }
     },
 
-    // Estado actual del animal
+    // Estados permitidos del expediente
     estado: {
         type: String,
         required: true,
@@ -55,15 +59,10 @@ const rescateSchema = new mongoose.Schema({
     }
 
 }, {
-    // Registrar fechas de creación y actualización
     timestamps: true,
-
-    // Desactivar el campo de versión
     versionKey: false,
-
-    // Especificar la colección de MongoDB
     collection: 'rescates'
 });
 
-// Crear y exportar el modelo
+// Exportar el modelo
 module.exports = mongoose.model('Rescate', rescateSchema);
